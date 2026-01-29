@@ -1,0 +1,16 @@
+
+#docker build -f src/main/docker/Dockerfile -t app-customers .
+#docker build -f src/main/docker/Dockerfile.jvm -t thelexf/app-customers:1.0.0 .
+# docker push thelexf/app-customers
+
+FROM eclipse-temurin:21.0.9_10-jre-alpine-3.23
+
+ENV LANGUAGE='en_US:en'
+
+RUN mkdir /app
+WORKDIR /app
+
+COPY build/libs/app-customers ./lib
+
+CMD ["java", "-jar", "app.jar"]
+
